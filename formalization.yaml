@@ -1,0 +1,117 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Mathematical construction of quantum theories of gravity with matter in four dimensions"
+  description: >-
+    A Lean 4 formalization of Theorems 1–10 on the continuum construction, Einstein dynamics,
+    quantum scattering and measurements. A joint theorem realizes Theorems 3–10 in one system.
+  authors: ["Promit Ghosal", "Guillaume Remy"]
+  responsible_maintainers: ["Guillaume Remy"]
+  license: "Apache-2.0"
+  affiliations:
+    - name: "Promit Ghosal"
+      institution: "University of Chicago"
+    - name: "Guillaume Remy"
+      institution: "Axiom Math"
+
+repository:
+  role: "substantive-development"
+
+sources:
+  - title: "Mathematical construction of quantum theories of gravity with matter in four dimensions"
+    authors: ["Promit Ghosal", "Guillaume Remy"]
+    id: "https://github.com/AxiomMath/QuantumGravity/blob/main/Exposition/main.pdf"
+    type: "paper"
+    location: "Exposition/main.pdf, Theorems 1–10, with proofs in Volumes I–III"
+    relationship: "formalizes"
+    note: >-
+      Promit Ghosal and Guillaume Remy directed the research and made the mathematical judgments.
+      AxiomProver generated the Lean formalization. The work was developed at Axiom Math.
+      The introduction describes the human–AI collaboration.
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+    note: "Pinned in lake-manifest.json."
+
+classification:
+  arxiv: ["gr-qc", "math-ph"]
+
+status:
+  scope: "The ten principal results in Volumes I–III and the shared realization of Theorems 3–10."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: QG.Theorems.theorem1
+      file: Theorems/VolumeI/Theorem1.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "Verification/comparator.json"
+    - declaration: QG.Theorems.theorem2
+      file: Theorems/VolumeI/Theorem2.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "Verification/comparator.json"
+    - declaration: QG.Theorems.theorem3
+      file: Theorems/VolumeII/Theorem3.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "Verification/comparator.json"
+    - declaration: QG.Theorems.theorem4
+      file: Theorems/VolumeII/Theorem4.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "Verification/comparator.json"
+    - declaration: QG.Theorems.theorem5
+      file: Theorems/VolumeII/Theorem5.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "Verification/comparator.json"
+    - declaration: QG.Theorems.theorem6
+      file: Theorems/VolumeIII/Theorem6.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "Verification/comparator.json"
+    - declaration: QG.Theorems.theorem7
+      file: Theorems/VolumeIII/Theorem7.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "Verification/comparator.json"
+    - declaration: QG.Theorems.theorem8
+      file: Theorems/VolumeIII/Theorem8.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "Verification/comparator.json"
+    - declaration: QG.Theorems.theorem9
+      file: Theorems/VolumeIII/Theorem9.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "Verification/comparator.json"
+    - declaration: QG.Theorems.theorem10
+      file: Theorems/VolumeIII/Theorem10.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "Verification/comparator.json"
+    - declaration: QG.Theorems.threeToTen
+      file: Theorems/JointConstruction.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "Verification/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      framework: "AxiomProver"
+      tool_setup: "AxiomProver generated the Lean formalization under the direction of the investigators."
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    All eleven declarations in the reorganized library passed independent
+    verification, including exact type comparisons, axiom checks and
+    kernel replay.
+    The Lean guide relates them to Volumes I–III and identifies the additional
+    results used for the signed evolution and the independent calibrations on
+    the surveyed network. The experiments use the specified supplies and access.

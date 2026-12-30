@@ -1,0 +1,22 @@
+{
+  "challenge_module": "StatementChallenge",
+  "solution_module": "Theorems",
+  "theorem_names": [
+    "QG.Theorems.theorem1",
+    "QG.Theorems.theorem2",
+    "QG.Theorems.theorem3",
+    "QG.Theorems.theorem4",
+    "QG.Theorems.theorem5",
+    "QG.Theorems.theorem6",
+    "QG.Theorems.theorem7",
+    "QG.Theorems.theorem8",
+    "QG.Theorems.theorem9",
+    "QG.Theorems.theorem10",
+    "QG.Theorems.threeToTen"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

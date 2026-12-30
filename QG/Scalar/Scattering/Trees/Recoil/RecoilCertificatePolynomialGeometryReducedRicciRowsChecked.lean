@@ -1,0 +1,26 @@
+import QG.Scalar.Scattering.Trees.Recoil.RecoilCertificatePolynomialGeometryReducedRicciBlock0
+import QG.Scalar.Scattering.Trees.Recoil.RecoilCertificatePolynomialGeometryReducedRicciBlock1
+import QG.Scalar.Scattering.Trees.Recoil.RecoilCertificatePolynomialGeometryReducedRicciBlock2
+import QG.Scalar.Scattering.Trees.Recoil.RecoilCertificatePolynomialGeometryReducedRicciBlock3
+import QG.Scalar.Scattering.Trees.Recoil.RecoilCertificatePolynomialGeometryReducedRicciBlock4
+import QG.Scalar.Scattering.Trees.Recoil.RecoilCertificatePolynomialGeometryReducedRicciBlock5
+import QG.Scalar.Scattering.Trees.Recoil.RecoilCertificatePolynomialGeometryReducedRicciBlock6
+import QG.Scalar.Scattering.Trees.Recoil.RecoilCertificatePolynomialGeometryReducedRicciBlock7Rows
+
+noncomputable section
+
+namespace QG.Scalar.Scattering.RecoilCertificatePolynomial
+open ScalarModel RecoilClearing RecoilArithmetic
+open RecoilCertificate (Subset fromMask mask_blocks)
+
+set_option maxRecDepth 30000
+set_option maxHeartbeats 0
+
+namespace Stage2ReducedSplit
+
+theorem R_checked : MaskAgree 5 R (ricci d Γ) :=
+  matrix_checked (mask_blocks R_checked_predicate0 R_checked_predicate1 R_checked_predicate2 R_checked_predicate3 R_checked_predicate4 R_checked_predicate5 R_checked_predicate6 R_checked_predicate7)
+
+end Stage2ReducedSplit
+
+end QG.Scalar.Scattering.RecoilCertificatePolynomial

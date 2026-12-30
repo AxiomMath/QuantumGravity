@@ -1,0 +1,114 @@
+import QG.Scalar.Fields.Flight.Ward.FlightFrameWardRows
+
+/-! The normalized mixed Ward reading of a Lie variation. -/
+
+noncomputable section
+
+open Filter Matrix MeasureTheory Metric Set QG.ScalarModel
+open QG.ScalarModel.Null (Completion Seed Param QuotientPoint radialMap polarFrame lie Harmonics ModeIndex
+  angular readScalar sphereGradient)
+open QG.Canonical.Null (tangentMix)
+open scoped ContDiff Topology InnerProductSpace Matrix.Norms.Frobenius
+
+namespace QG.Scalar.Fields
+
+open QG.Scalar.Laboratory
+
+open private screenAxis from QG.Scalar.Measurements.Area.Multipoles.OddQuadrupoleScreenVariation
+open private flatFaceRimScreenAxis_eq from QG.Scalar.Measurements.NullFaces.Charts.FlatFaceRimLieTrace
+open private flatFaceSpherePartial_apply_screen from QG.Scalar.Measurements.NullFaces.Charts.FlatFaceRimAngularLie
+open private flatFaceRimGradient_screen from QG.Scalar.Measurements.NullFaces.Charts.FlatFaceRimLieGradient
+open private flatFaceScreen_normal from QG.Scalar.Measurements.NullFaces.Charts.FlatFaceBondiCancellation
+open private flatRicciVectorMoment_integrable from QG.Scalar.Measurements.NullFaces.Curvature.FlatRicciLiteralRows
+open private flatFaceSpherePartial_smoothOn from QG.Scalar.Measurements.NullFaces.Charts.FlatFaceSphereProjection
+
+set_option autoImplicit false
+set_option maxHeartbeats 1800000
+
+variable {c : Constants} {x : Realized c} {e : QG.Canonical.Background x}
+  {z : Label} {τ b : ℝ} {χ : Test} {θ : Param}
+
+theorem flight_frame_ward_mixed
+    (P : SeedDiamondRawInputs e z τ b) (hχ : Completion χ) (hz : Seed c χ θ z)
+    {a : QuotientPoint} {ξ : Four → Four}
+    (ha : a ∈ (P.realize hχ hz).patch)
+    (hξ : ∀ n : Angle, ContDiffAt ℝ 2 ξ (radialMap (P.realize hχ hz).q a n.val))
+    (H : Harmonics) (j : ModeIndex) (hj : angular j ≠ 0) :
+    let D := P.realize hχ hz
+    let X := P.polarLieCoordinate ξ
+    let α := seedPolarLieAlpha H j X
+    let y := seedPolarLieY H j X
+    flightFrameWardMixed D H j (ScalarModel.Null.lie D.g ξ) a =
+      fderiv ℝ y a (0,1) - D.k a/a.2^2*α a := by
+  intro D X α y
+  let gξ := ScalarModel.Null.lie D.g ξ
+  let r := a.2
+  have hr₀ : 0 < r := ha.2.2
+  let F := H.atMode j
+  let Z (n : Space3) := (fderiv ℝ X (a,n) ((0,1),0)).2
+  let A₀ (n : Space3) := (X (a,n)).1.1
+  let U : Set Space3 := {n | ContDiffAt ℝ 2 X (a,n)}
+  have hU : IsOpen U := by
+    have h : IsOpen {p : FlatFaceRayPoint | ContDiffAt ℝ 2 X p} :=
+      isOpen_iff_mem_nhds.mpr fun p hp => (show ContDiffAt ℝ 2 X p from hp).eventually (by simp)
+    exact h.preimage (continuous_const.prodMk continuous_id)
+  have hξAt (n : Angle) (m : ℕ) (hm : (m : ℕ∞ω) ≤ 2) : ContDiffAt ℝ m ξ (radialMap D.q a n.val) :=
+    (hξ n).of_le hm
+  have hX (n : Angle) (m : ℕ) (hm : (m : ℕ∞ω) ≤ 2) :=
+    P.polarLieCoordinate_smooth_cut hχ hz ha m (fun n => hξAt n m hm) n
+  have hSphere : sphere (0 : Space3) 1 ⊆ U := fun n hn => hX ⟨n,hn⟩ 2 (by decide)
+  have hCoord (n : Space3) (hn : n ∈ U) : ContDiffAt ℝ 2 (fun y => X (a,y)) n :=
+    (show ContDiffAt ℝ 2 X (a,n) from hn).comp n (contDiffAt_const.prodMk contDiffAt_id)
+  have hA₀ : ContDiffOn ℝ 2 A₀ U := fun n hn => (hCoord n hn).fst.fst.contDiffWithinAt
+  have hZ (n : Angle) (i : Axis) : ContinuousAt (fun y => (Z y) i) n.val := by
+    have hD := ((hX n 2 (by decide)).fderiv_right (m := 1) (by norm_num)).clm_apply
+      (contDiffAt_const (c := (((0,1),0) : FlatFaceRayPoint)))
+    have ht := hD.continuousAt.comp (f := fun y : Space3 => (a,y))
+      (continuous_const.prodMk continuous_id).continuousAt
+    exact (EuclideanSpace.proj (𝕜 := ℝ) i).continuous.continuousAt.comp ht.snd
+  have hAngular (n : Angle) (i : Axis) :
+      (flatFaceAngularD X (a,n.val) i).1.1 = flatFaceSpherePartial A₀ i n.val := by
+    have hF : HasFDerivAt (fun y : Space3 => (a,y))
+        (ContinuousLinearMap.inr ℝ QuotientPoint Space3) n.val :=
+      (hasFDerivAt_const _ _).prodMk (hasFDerivAt_id _)
+    have hD := (hX n 1 (by decide)).differentiableAt_one.hasFDerivAt.comp n.val hF
+    rw [flatFaceAngularD, flatFaceSpherePartial_apply_screen, flatFaceRimScreenAxis_eq,
+      show fderiv ℝ A₀ n.val = _ from hD.fst.fst.fderiv]
+    rfl
+  let k := D.k a
+  have hPoint (n : Angle) :
+      (∑ i : Axis, tangentMix D gξ a n.val (0,1) i * sphereGradient F n.val i) =
+      r^2 * (∑ i : Axis, (Z n.val) i * sphereGradient F n.val i) +
+      (-k) * (∑ i : Axis, flatFaceSpherePartial A₀ i n.val * sphereGradient F n.val i) := by
+    have hn := mem_sphere_zero_iff_norm.mp n.property
+    have hEntry (i : Axis) : tangentMix D gξ a n.val (0,1) i =
+        r^2*⟪Z n.val,screenAxis n.val i⟫_ℝ - k*flatFaceSpherePartial A₀ i n.val := by
+      let W := flatFaceScreen n.val (axis i)
+      have hW : ⟪n.val,W⟫_ℝ = 0 := flatFaceScreen_normal _ hn _
+      have hFrame : polarFrame D.q a n.val 0 W = polarFrame D.q a n.val 0 (axis i) := by
+        simp only [polarFrame, hW, zero_smul, sub_zero]
+        rfl
+      change metricPair (gξ (radialMap D.q a n.val)) (polarFrame D.q a n.val (0,1) 0)
+        (polarFrame D.q a n.val 0 (axis i)) = _
+      rw [← hFrame, flatFaceRimScreenAxis_eq, ← hAngular n i]
+      exact (P.polarLieMetric_radialMixed hχ hz (p := (a,n.val)) ha hn (hξAt n 1 (by decide)) hW).2.1
+    rw [← flatFaceRimGradient_screen F hn]
+    simp only [Finset.mul_sum, ← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl fun i _ => by rw [hEntry]; ring
+  have hAI := flatRicciVectorMoment_integrable H j (m := flatFaceSpherePartial A₀) fun n i =>
+    ((flatFaceSpherePartial_smoothOn hU (m := 1) hA₀ i).contDiffAt
+      (hU.mem_nhds (hSphere n.property))).continuousAt
+  have hZI := flatRicciVectorMoment_integrable H j (m := fun i n => Z n i) hZ
+  have hi := integral_congr_ae (μ := solid) (.of_forall hPoint)
+  have hSplit := integral_add (hZI.const_mul (r^2)) (hAI.const_mul (-k))
+  rw [hSplit, integral_const_mul, integral_const_mul,
+    seedSphere_gradient_read hU hSphere H j (hA₀.of_le (by decide))] at hi
+  change (∫ n : Angle, ∑ i : Axis, tangentMix D gξ a n.val (0,1) i * sphereGradient F n.val i ∂solid) /
+    (r^2*angular j) = fderiv ℝ y a (0,1) - k/r^2*α a
+  rw [hi, seedPolarLie_angularJet H j (fun n => hX n 1 (by decide)) (0,1)]
+  change _ = (∫ n : Angle, ∑ i : Axis, Z n.val i*sphereGradient F n.val i ∂solid)/angular j -
+    k/r^2*readScalar H j A₀
+  field_simp [hr₀.ne', hj]
+  ring
+
+end QG.Scalar.Fields

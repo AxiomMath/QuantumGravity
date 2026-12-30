@@ -1,0 +1,20 @@
+name = "quantum_gravity"
+defaultTargets = ["Theorems"]
+fixedToolchain = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "3b531c35df33d6bbe64b4e87dec056211d3a5676"
+
+[[lean_lib]]
+name = "QG"
+allowNonModules = true
+leanOptions = { warningAsError = true }
+globs = ["QG", "QG.+"]
+
+[[lean_lib]]
+name = "Theorems"
+allowNonModules = true
+leanOptions = { warningAsError = true }
+globs = ["Theorems", "Theorems.+"]

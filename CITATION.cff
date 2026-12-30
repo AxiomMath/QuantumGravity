@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this paper or its Lean formalization, please cite this work."
+title: "Mathematical construction of quantum theories of gravity with matter in four dimensions"
+type: software
+authors:
+  - family-names: "Ghosal"
+    given-names: "Promit"
+  - family-names: "Remy"
+    given-names: "Guillaume"
+abstract: >-
+  The exposition and seven proof volumes present mathematical constructions of quantum theories
+  of gravity coupled to matter in four spacetime dimensions. The Lean 4 formalization covers
+  Theorems 1–10 and a common realization of Theorems 3–10.
+keywords:
+  - "quantum gravity"
+  - "mathematical physics"
+  - "Lean 4"
+  - "formalized mathematics"
+repository-code: "https://github.com/AxiomMath/QuantumGravity"
+url: "https://github.com/AxiomMath/QuantumGravity"
+license: "Apache-2.0"
